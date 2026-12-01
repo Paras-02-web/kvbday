@@ -1,0 +1,736 @@
+
+/* =====================================
+   KAVYA BIRTHDAY WEBSITE
+   MAIN DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #292722;
+}
+
+/* MAIN CONTAINER */
+
+.birthday-container {
+    width: 100%;
+    max-width: 650px;
+    min-height: 650px;
+    background: #F7F6F0;
+    border-radius: 18px;
+    padding: 45px 30px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(255,255,255,0.08);
+}
+
+/* MUSIC CONTROLS */
+
+.music-controls {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+}
+
+.music-controls button {
+    background: #292722;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* PAGE DESIGN */
+
+.screen {
+    display: none;
+    min-height: 550px;
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: pageAppear 0.6s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+
+.screen h1 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(23px, 4vw, 34px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #292722;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+/* PARAGRAPHS */
+
+.screen p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #665C55;
+    margin-bottom: 22px;
+}
+
+/* CHARACTER GIFS */
+
+.main-character {
+    width: 260px;
+    height: 250px;
+    object-fit: contain;
+    display: block;
+    margin: 15px auto 25px;
+    animation: characterFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes characterFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: all 0.25s ease;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.button-group button,
+.screen > button,
+.gift-options button,
+.photo-editor button {
+    background: #ED6828;
+    color: white;
+    border: 2px solid #A94316;
+    border-radius: 30px;
+    padding: 12px 30px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 4px 0 #A94316;
+    margin: 8px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
+button:active {
+    transform: translateY(2px);
+}
+
+/* GIFT SELECTION */
+
+.gift-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.gift-options button {
+    min-width: 125px;
+}
+
+/* PHOTO EDITOR */
+
+.photo-editor {
+    width: 100%;
+    max-width: 500px;
+    background: #FFFDFC;
+    border-radius: 18px;
+    padding: 22px;
+    margin: 15px auto;
+    box-shadow: 0 5px 20px rgba(200,130,150,0.12);
+}
+
+.photo-editor label {
+    display: block;
+    font-weight: bold;
+    color: #A45D73;
+    margin-bottom: 12px;
+}
+
+.photo-editor input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #D98BA4;
+    border-radius: 10px;
+    background: #FFF5F7;
+    margin-bottom: 15px;
+}
+
+.photo-editor textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1px solid #E5C3CF;
+    border-radius: 12px;
+    padding: 14px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    margin: 15px 0;
+    background: #FFFAFB;
+    color: #493A40;
+}
+
+/* PHOTO GALLERY */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border: 7px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transform: rotate(-2deg);
+}
+
+/* SCRAPBOOK */
+
+.scrapbook-gallery {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 20px auto;
+}
+
+.scrapbook-card {
+    background: white;
+    padding: 12px;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    animation: scrapbookFloat 3s ease-in-out infinite;
+}
+
+.scrapbook-card:nth-child(even) {
+    animation-delay: 0.8s;
+    transform: rotate(2deg);
+}
+
+.scrapbook-card:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.scrapbook-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: contain;
+    background: #FFF0F3;
+    border-radius: 5px;
+}
+
+.scrapbook-card p {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    margin: 10px 0 3px;
+    color: #76535F;
+}
+
+@keyframes scrapbookFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+/* FINAL BIRTHDAY PAGE */
+
+.final-message {
+    max-width: 470px;
+    background: #FFFDFC;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    font-family: Georgia, serif;
+    white-space: pre-line;
+}
+
+.birthday-cake {
+    font-size: 85px;
+    margin: 20px;
+    animation: cakeBounce 1.5s infinite;
+}
+
+@keyframes cakeBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .birthday-container {
+        min-height: 90vh;
+        padding: 55px 16px 25px;
+    }
+
+    .screen {
+        min-height: 70vh;
+    }
+
+    .main-character {
+        width: 210px;
+        height: 210px;
+    }
+
+    .scrapbook-gallery {
+        gap: 10px;
+    }
+
+    .scrapbook-card img {
+        height: 115px;
+    }
+
+    .gift-options button {
+        min-width: 105px;
+        padding: 10px 16px;
+    }
+
+    .photo-gallery img {
+        height: 125px;
+    }
+
+}
+
+/* BIRTHDAY CONFETTI FALLING ANIMATION */
+
+@keyframes birthdayFall {
+
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(650px) rotate(720deg);
+        opacity: 0;
+    }
+
+}
+
+/* Keep confetti above the birthday card */
+
+#page8 {
+    position: relative;
+}
+
+.confetti {
+    z-index: 5;
+}
+
+/* =========================================
+   KAVYA WEBSITE - THREE PHOTO SCRAPBOOKS
+========================================= */
+
+/* COMMON PHOTO PAGE DESIGN */
+
+.memory-page {
+    width: 100%;
+    padding: 25px 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.memory-page h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 4vw, 30px);
+    margin-bottom: 12px;
+}
+
+.memory-subtitle {
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.memory-editor {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.memory-editor label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.memory-editor input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #aaa;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    background: rgba(255,255,255,0.7);
+}
+
+.memory-editor textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    padding: 14px;
+    border-radius: 10px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+}
+
+.memory-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.memory-gallery img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-editor button {
+    margin: 8px;
+}
+
+/* =========================================
+   PAGE 5 - PINK GRAPH PAPER SCRAPBOOK
+========================================= */
+
+.pink-scrapbook {
+    background-color: #f9c8d9;
+
+    background-image:
+        linear-gradient(rgba(190,90,130,0.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190,90,130,0.18) 1px, transparent 1px);
+
+    background-size: 22px 22px;
+
+    border: 5px solid #fff0f4;
+    box-shadow: 0 8px 22px rgba(160,70,110,0.15);
+}
+
+.pink-scrapbook h1 {
+    color: #573342;
+}
+
+.pink-scrapbook .memory-subtitle {
+    color: #865366;
+}
+
+.pink-scrapbook .memory-editor {
+    background: rgba(255,248,250,0.88);
+    border: 2px solid white;
+}
+
+.pink-scrapbook .memory-gallery img {
+    background: white;
+    padding: 7px 7px 24px;
+    border: 1px solid #e8d8dc;
+    box-shadow: 2px 5px 10px rgba(0,0,0,0.13);
+    transform: rotate(-2deg);
+}
+
+.pink-scrapbook .memory-gallery img:nth-child(even) {
+    transform: rotate(3deg);
+}
+
+.pink-scrapbook .memory-decorations {
+    font-size: 28px;
+    letter-spacing: 12px;
+    margin: 15px;
+}
+
+/* =========================================
+   PAGE 6 - VINTAGE FILM SCRAPBOOK
+========================================= */
+
+.vintage-scrapbook {
+    background-color: #d9c4a5;
+    background-image:
+        radial-gradient(#ad9370 0.8px, transparent 0.8px);
+    background-size: 13px 13px;
+
+    border: 7px solid #8d7052;
+    box-shadow: inset 0 0 25px rgba(70,40,20,0.18);
+}
+
+.vintage-scrapbook h1 {
+    color: #493322;
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.vintage-scrapbook .memory-subtitle {
+    color: #6b5138;
+}
+
+.vintage-scrapbook .memory-editor {
+    background: #f3e6d1;
+    border: 2px solid #ad9271;
+}
+
+.vintage-scrapbook .memory-gallery {
+    gap: 12px;
+}
+
+.vintage-scrapbook .memory-gallery img {
+    background: #30271e;
+    padding: 8px;
+    border: 3px solid #e5d4b8;
+    filter: sepia(15%);
+    box-shadow: 0 5px 12px rgba(50,30,10,0.2);
+}
+
+.vintage-scrapbook .memory-gallery img:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.vintage-scrapbook .memory-gallery img:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.vintage-scrapbook .memory-editor textarea {
+    background: #fffaf0;
+    border-color: #b49b7b;
+    color: #493322;
+}
+
+/* =========================================
+   PAGE 7 - PASTEL POLAROID SCRAPBOOK
+========================================= */
+
+.pastel-scrapbook {
+    background: linear-gradient(
+        135deg,
+        #eadcff,
+        #ffe1ee,
+        #fff0d9
+    );
+
+    border: 4px solid white;
+    box-shadow: 0 8px 25px rgba(170,120,180,0.2);
+}
+
+.pastel-scrapbook h1 {
+    color: #754d83;
+    font-family: Georgia, serif;
+}
+
+.pastel-scrapbook .memory-subtitle {
+    color: #a16f9c;
+}
+
+.pastel-scrapbook .memory-editor {
+    background: rgba(255,255,255,0.78);
+    border: 2px solid white;
+}
+
+.pastel-scrapbook .memory-gallery img {
+    background: white;
+    padding: 9px 9px 28px;
+    border-radius: 3px;
+    box-shadow: 0 5px 15px rgba(100,60,120,0.15);
+}
+
+.pastel-scrapbook .memory-gallery img:nth-child(odd) {
+    transform: rotate(3deg);
+}
+
+.pastel-scrapbook .memory-gallery img:nth-child(even) {
+    transform: rotate(-3deg);
+}
+
+.pastel-scrapbook .memory-editor textarea {
+    background: #fffaff;
+    border-color: #d7b8e6;
+}
+
+/* =========================================
+   FINAL BYE BYE PAGE
+========================================= */
+
+.bye-message {
+    color: #d85c91;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 20px 0;
+    animation: byePulse 1.5s infinite;
+}
+
+@keyframes byePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .memory-page {
+        padding: 15px 10px;
+    }
+
+    .memory-gallery {
+        gap: 10px;
+    }
+
+    .memory-gallery img {
+        height: 125px;
+    }
+
+    .memory-editor {
+        padding: 10px;
+    }
+
+    .memory-page h1 {
+        font-size: 22px;
+    }
+
+    .memory-subtitle {
+        font-size: 13px;
+    }
+
+}
+
+/* UPLOADED PHOTO CARDS */
+
+.uploaded-photo-card {
+    background: white;
+    padding: 9px;
+    border-radius: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    min-width: 0;
+}
+
+.uploaded-photo-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-caption {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 5px;
+    margin-top: 8px;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    background: transparent;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 13px;
+}
+
+.remove-photo {
+    width: 100%;
+    padding: 7px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 15px;
+    background: #e88a9f;
+    color: white;
+    font-size: 11px;
+}
+
+.memory-page h1[contenteditable="true"]:focus {
+    outline: 2px dashed #d98ba4;
+    border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+    .uploaded-photo-card img {
+        height: 120px;
+    }
+}
+   

@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Kavya ❤️</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="birthday-container">
+
+    <!-- =================================
+         PAGE 1: ACCEPT THIS GIFT
+    ================================== -->
+
+    <section class="screen active" id="page1">
+
+        <h1>PLS ACCEPT THIS GIFT</h1>
+
+        <img
+            class="main-character"
+            src="Assets/Characters/tenor-8.gif"
+            alt="Birthday character">
+
+        <div class="button-group">
+
+            <button onclick="acceptGift()">YES ❤️</button>
+
+            <button onclick="rejectGift()">NO</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 2: NO REACTION
+    ================================== -->
+
+    <section class="screen" id="page2">
+
+        <h1>WHY DID YOU CLICK NO!</h1>
+
+        <img
+            class="main-character"
+            src="Assets/Characters/tenor-7.gif"
+            alt="Funny reaction">
+
+        <button onclick="tryAgain()">TRY AGAIN</button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 3: OPEN YOUR SURPRISE
+    ================================== -->
+
+    <section class="screen" id="page3">
+
+        <h1>A LITTLE SURPRISE FOR YOU 🎁</h1>
+
+        <p>
+            Hey Kavya! Someone has prepared
+            something special for you.
+        </p>
+
+        <img
+            class="main-character"
+            src="Assets/Characters/tenor-10.gif"
+            alt="Birthday surprise">
+
+        <button onclick="showPage('page4')">
+            OPEN ❤️
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 4: FIRST SURPRISE
+    ================================== -->
+
+    <section class="screen" id="page4">
+
+        <h1>THIS ONE IS FOR YOU! 💗</h1>
+
+        <img
+            class="main-character"
+            src="Assets/Characters/tenor-5.gif"
+            alt="Special surprise">
+
+        <p>
+            You deserve all the happiness
+            in the world, Kavya!
+        </p>
+
+        <button onclick="showPage('page5')">
+            LET'S SEE OUR MEMORIES 📸
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 5: PINK SCRAPBOOK
+    ================================== -->
+
+    <section class="screen" id="page5">
+
+        <div class="memory-page pink-scrapbook">
+
+            <h1 id="heading5">
+                Little Moments, Forever Memories 💗
+            </h1>
+
+            <p class="memory-subtitle">
+                Every picture has a story to tell.
+            </p>
+
+            <div class="memory-editor">
+
+                <label for="photos5">
+                    ADD YOUR PHOTOGRAPHS
+                </label>
+
+                <input
+                    type="file"
+                    id="photos5"
+                    accept="image/*"
+                    multiple>
+
+                <div
+                    class="memory-gallery pink-gallery"
+                    id="gallery5">
+                </div>
+
+                <textarea
+                    id="message5"
+                    placeholder="Write your personal message...">Kavya, some moments become memories that stay forever. ❤️</textarea>
+
+                <button onclick="saveMemoryPage(5)">
+                    SAVE MEMORIES
+                </button>
+
+            </div>
+
+            <div class="memory-decorations">
+                ✨ ♡ ☆ ✿ ♡
+            </div>
+
+        </div>
+
+        <button onclick="showPage('page6')">
+            NEXT MEMORY →
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 6: VINTAGE SCRAPBOOK
+    ================================== -->
+
+    <section class="screen" id="page6">
+
+        <div class="memory-page vintage-scrapbook">
+
+            <h1 id="heading6">
+                Some Memories Never Get Old 🤎
+            </h1>
+
+            <p class="memory-subtitle">
+                A journey through our favourite moments.
+            </p>
+
+            <div class="memory-editor">
+
+                <label for="photos6">
+                    ADD YOUR PHOTOGRAPHS
+                </label>
+
+                <input
+                    type="file"
+                    id="photos6"
+                    accept="image/*"
+                    multiple>
+
+                <div
+                    class="memory-gallery vintage-gallery"
+                    id="gallery6">
+                </div>
+
+                <textarea
+                    id="message6"
+                    placeholder="Write your personal message...">Growing up together gave me memories I'll always treasure. 🤎</textarea>
+
+                <button onclick="saveMemoryPage(6)">
+                    SAVE MEMORIES
+                </button>
+
+            </div>
+
+        </div>
+
+        <button onclick="showPage('page7')">
+            NEXT MEMORY →
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 7: PASTEL POLAROID SCRAPBOOK
+    ================================== -->
+
+    <section class="screen" id="page7">
+
+        <div class="memory-page pastel-scrapbook">
+
+            <h1 id="heading7">
+                My Favourite Memories With You 🌸
+            </h1>
+
+            <p class="memory-subtitle">
+                A collection of moments close to my heart.
+            </p>
+
+            <div class="memory-editor">
+
+                <label for="photos7">
+                    ADD YOUR PHOTOGRAPHS
+                </label>
+
+                <input
+                    type="file"
+                    id="photos7"
+                    accept="image/*"
+                    multiple>
+
+                <div
+                    class="memory-gallery pastel-gallery"
+                    id="gallery7">
+                </div>
+
+                <textarea
+                    id="message7"
+                    placeholder="Write your birthday message...">No matter where life takes us, these memories will always be special. Love you, Kavya! 💕</textarea>
+
+                <button onclick="saveMemoryPage(7)">
+                    SAVE MEMORIES
+                </button>
+
+            </div>
+
+        </div>
+
+        <button onclick="showPage('page8')">
+            NEXT SURPRISE ❤️
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 8: PEACH AND GOMA SCRAPBOOK
+    ================================== -->
+
+    <section class="screen" id="page8">
+
+        <h1>OUR KIND OF MADNESS 😂</h1>
+
+        <p>
+            A little collection of our memories
+            and madness!
+        </p>
+
+        <div class="scrapbook-gallery">
+
+            <div class="scrapbook-card">
+
+                <img
+                    src="Assets/Characters/tenor.gif"
+                    alt="Peach and Goma">
+
+                <p>
+                    My favourite person. Always! ❤️
+                </p>
+
+            </div>
+
+
+            <div class="scrapbook-card">
+
+                <img
+                    src="Assets/Characters/tenor-2.gif"
+                    alt="Funny moment">
+
+                <p>
+                    Our daily fights. 😂
+                </p>
+
+            </div>
+
+
+            <div class="scrapbook-card">
+
+                <img
+                    src="Assets/Characters/tenor-3.gif"
+                    alt="Drama">
+
+                <p>
+                    Certified drama queens!
+                </p>
+
+            </div>
+
+
+            <div class="scrapbook-card">
+
+                <img
+                    src="Assets/Characters/tenor-4.gif"
+                    alt="Friendship">
+
+                <p>
+                    Always together. 💗
+                </p>
+
+            </div>
+
+
+            <div class="scrapbook-card">
+
+                <img
+                    src="Assets/Characters/tenor-6.gif"
+                    alt="Cute moment">
+
+                <p>
+                    Unlimited love for you!
+                </p>
+
+            </div>
+
+        </div>
+
+        <button onclick="showPage('page9')">
+            SEND ME A HUG 🫂
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 9: VIRTUAL HUG
+    ================================== -->
+
+    <section class="screen" id="page9">
+
+        <h1>A BIG HUG FOR YOU! 🫂</h1>
+
+        <img
+            class="main-character"
+            src="Assets/Characters/tenor-11.gif"
+            alt="Virtual hug">
+
+        <p>
+            Whenever you need one,
+            remember I'm always here for you. ❤️
+        </p>
+
+        <button onclick="showPage('page10')">
+            ONE LAST SURPRISE
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         PAGE 10: FINAL BYE BYE
+    ================================== -->
+
+    <section class="screen" id="page10">
+
+        <div class="confetti" id="confetti"></div>
+
+        <h1>HAPPY BIRTHDAY KAVYA! 🎂</h1>
+
+        <img
+            class="main-character"
+            src="Assets/Characters/tenor-9.gif"
+            alt="Final birthday character">
+
+        <div class="final-message">
+
+            Dear Kavya,
+
+            You may annoy me, fight with me
+            and drive me crazy, but life
+            would never be the same without you.
+
+            I wish you endless happiness,
+            success and everything your
+            heart desires.
+
+            Never stop smiling and
+            always keep shining.
+
+            Love you, sis! ❤️
+
+        </div>
+
+        <h2 class="bye-message">
+            BYE BYE KAVYA! 💗
+        </h2>
+
+        <button onclick="restartWebsite()">
+            REPLAY YOUR SURPRISE
+        </button>
+
+    </section>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
